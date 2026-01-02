@@ -1,0 +1,979 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+\usepackage{amsthm}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{Nuclear Physics B}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{Reproducing Kernel Hilbert Spaces for Infinite Virtual Persistence Diagrams}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author{Charles Fanning} %% Author name
+\author{Mehmet Emin Aktas} %% Author name
+
+%% Author affiliation
+\affiliation{organization={Department of Data Science and Analytics, Kennesaw State University},%Department and Organization
+            addressline={1000 Chastain Rd NW}, 
+            city={Kennesaw},
+            postcode={30144}, 
+            state={Georgia},
+            country={United States}}
+
+%% Abstract
+\begin{abstract}
+Persistent homology associates to a filtered simplicial complex or a tame function a persistence diagram, a multiset of birth--death pairs that is stable with respect to the bottleneck distance. Persistence diagrams do not carry a canonical translation-invariant positive definite kernel compatible with the standard matching metrics, so kernel-based representations require additional non-canonical choices. Virtual persistence diagrams provide a canonical domain for such constructions by passing to the Grothendieck group $K(X,A)$ of diagrams and equipping it with the translation-invariant Grothendieck metric $\rho$ extending the Wasserstein--$1$ distance on finite diagrams. Fourier-analytic constructions of translation-invariant kernels on $K(X,A)$ rely on Haar measure and Pontryagin duality and therefore require local compactness. We prove that $(K(X,A),\rho)$ is locally compact if and only if it is discrete, and that this is equivalent to uniform discreteness of the pointed metric space $(X/A,d_1,[A])$, thereby identifying exactly when the locally compact Fourier approach applies. In the non-discrete regime, assume that $(X/A,d_1,[A])$ is separable and not uniformly discrete. We embed $K(X,A)$ isometrically as a dense subgroup of the Banach space $B=\widehat V(X,A)$, canonically isometric to the Lipschitz-free Banach space over $(X/A,d_1,[A])$, and we show that $B$ is separable and infinite-dimensional. We construct a centered Gaussian Radon probability measure $\mu$ on $(B^\ast,\|\cdot\|_{B^\ast})$ by an explicit Gaussian series and, for each $t>0$, define a translation-invariant kernel $ k_t(x,y)=\int_{B^\ast} e^{i\langle x-y,\ell\rangle}\,d\mu_t(\ell),$ with $ \mu_t=(\sqrt t\,\mathrm{id})_\#\mu. $ We prove that $k_t$ is continuous and positive definite and hence induces a reproducing kernel Hilbert space $H_t$, and that every $f\in H_t$ satisfies the global bound $ \mathrm{Lip}_\rho(f|_{K(X,A)})\le \|f\|_{H_t} \Bigl(\int_{B^\ast}\|\ell\|_{B^\ast}^2\,d\mu_t(\ell)\Bigr)^{1/2}. $ Finally, independent samples from $\mu_t$ yield random feature maps satisfying $\mathbb E\|\Phi_R(x)-\Phi_R(y)\|_{\ell^2}^2=k_t(x,x)+k_t(y,y)-2\Re k_t(x,y)$ and an expected Lipschitz-ratio bound controlled by the same second moment.
+\end{abstract}
+
+%%Graphical abstract
+% \begin{graphicalabstract}
+%\includegraphics{grabs}
+% \end{graphicalabstract}
+
+%%Research highlights
+% \begin{highlights}
+% \item Research highlight 1
+% \item Research highlight 2
+% \end{highlights}
+
+%% Keywords
+\begin{keyword}
+persistent homology \sep topological data analysis \sep positive definite kernels \sep reproducing kernel Hilbert spaces \sep Gaussian measures \sep Banach spaces \sep random Fourier features
+
+\MSC[2020] 46E22 \sep 60B11 \sep 55N31
+\end{keyword}
+
+\end{frontmatter}
+
+%% Add \usepackage{lineno} before \begin{document} and uncomment 
+%% following line to enable line numbers
+%% \linenumbers
+
+%% main text
+%%
+
+%% Use \section commands to start a section
+
+\section{Introduction}
+
+Persistent homology associates to a filtered simplicial complex or a tame function a persistence diagram, a multiset of birth--death pairs that is stable under perturbations measured by the bottleneck distance \cite{892133,CohenSteiner2007StabilityPD,Oudot2015PersistenceT}. In analytic and learning-theoretic settings, persistence diagrams are typically used through a feature map or kernel chosen outside the theory. There is no canonical translation-invariant positive definite kernel on the space of finite persistence diagrams that is compatible with the standard matching metrics, and consequently no canonical vector-valued representation. This lack of a principled kernel structure forces ad hoc design choices and limits the expressive and analytic tools available for downstream tasks.
+
+Virtual persistence diagrams provide a natural setting in which this representation problem can be addressed. \cite{bubenik2022virtualpd} enlarges the commutative monoid of finite persistence diagrams by Grothendieck completion, obtaining an abelian group $K(X,A)$ equipped with a translation-invariant metric $\rho$ extending the Wasserstein--$1$ distance, together with a canonical linearization into a Banach space completion $B=\widehat V(X,A)$ \cite{bubenik2022virtualpd}. In this setting, translation invariance becomes intrinsic rather than imposed, and the construction of positive definite kernels can be formulated as a structural question. In the uniformly discrete case, \cite{fanning2025reproducingkernelhilbertspaces} exploits this structure to develop a Fourier-analytic theory of reproducing kernel Hilbert spaces on $K(X,A)$, yielding translation-invariant kernels with global Lipschitz control \cite{fanning2025reproducingkernelhilbertspaces}. This approach relies essentially on Haar measure and Pontryagin duality and therefore on local compactness of the metric group $(K(X,A),\rho)$ \cite{Folland2015CourseAH}.
+
+Our first contribution is to show that this reliance on local compactness is not merely technical but fundamentally restrictive. Section~\ref{sec:classification} proves that the metric abelian group $(K(X,A),\rho)$ is locally compact if and only if it is discrete, and that this regime is equivalent to uniform discreteness of the associated pointed metric space $(X/A,d_1,[A])$. This yields a complete classification of when the locally compact harmonic-analytic framework applies. In particular, it shows that Haar measure and Pontryagin duality fail in the non-discrete regime, explaining why existing Fourier-based RKHS constructions on virtual persistence diagrams cannot extend beyond uniformly discrete inputs. The proof uses rigidity phenomena for locally compact group topologies on free abelian groups \cite{morris1977locallycompact}.
+
+The main purpose of this paper is to develop a replacement analytic framework for virtual persistence diagrams in the generic non--locally compact setting. Section~\ref{sec:main} works under separability and non-uniform discreteness assumptions on the pointed metric space $(X/A,d_1,[A])$ and constructs translation-invariant positive definite kernels by canonical Banach-space linearization. Concretely, we use the embedding of $K(X,A)$ into the Banach space $B=\widehat V(X,A)$, which is canonically isometric to the Lipschitz-free (Arens--Eells) Banach space over $(X/A,d_1,[A])$ \cite{bubenik2022virtualpd,weaver2018lipschitz}. On the dual space $B^\ast$ we construct centered Gaussian Radon probability measures via explicit Gaussian series \cite{vakhania1987probability} and define kernels by integrating the characters $\ell\mapsto e^{i\langle x-y,\ell\rangle}$ against these laws. The resulting reproducing kernel Hilbert spaces satisfy explicit global Lipschitz bounds with respect to the Grothendieck metric $\rho$ and admit Monte Carlo random feature approximations in the sense of random Fourier features \cite{10.5555/2981562.2981710}. This provides a canonical kernel representation for virtual persistence diagrams that remains effective without any local compactness assumption.
+
+\subsection{Our contributions}
+
+First, we give a complete classification of local compactness for the metric abelian group of virtual persistence diagrams. We prove that $(K(X,A),\rho)$ is locally compact if and only if it is discrete, and we identify this regime precisely with uniform discreteness of the associated pointed metric space $(X/A,d_1,[A])$ (Section~\ref{sec:classification}). This characterizes exactly when Haar measure and Pontryagin duality can be used to construct translation-invariant kernels on $K(X,A)$.
+
+Second, and most substantially, we develop a kernel-based analytic framework for virtual persistence diagrams in the non--locally compact regime. Without assuming local compactness, we construct translation-invariant positive definite kernels on the Banach completion $B=\widehat V(X,A)$ and, by restriction, on $K(X,A)$, identify the associated reproducing kernel Hilbert spaces, prove global Lipschitz bounds for their elements with respect to the Grothendieck metric $\rho$, and derive unbiased random feature approximations based on Gaussian sampling on $B^\ast$ (Section~\ref{sec:main}).
+
+\subsection{Related work}
+
+Persistent homology was introduced as a stable invariant of filtered topological spaces, with foundational results on barcodes, persistence diagrams, and stability given in \cite{892133,Zomorodian2005ComputingPH,CohenSteiner2007StabilityPD,Oudot2015PersistenceT}. Under standard finiteness assumptions, one-parameter persistence modules over a field are classified by barcodes or, equivalently, by persistence diagrams, and the bottleneck and Wasserstein distances provide canonical metrics satisfying optimal stability properties \cite{CohenSteiner2007StabilityPD,chazal2013structurestabilitypersistencemodules}.
+
+Several extensions of the classical theory preserve aspects of this structure. Extended persistence incorporates relative homology of superlevel sets \cite{CohenSteiner2009ExtendingPU}, zigzag persistence allows both forward and backward maps in the indexing poset \cite{carlsson2008zigzagpersistence}, and time-varying filtrations give rise to vineyards \cite{CohenSteiner2006VinesAV}. In contrast, multiparameter persistence admits no complete discrete invariant in general, and one works instead with interleaving distances and derived summaries such as sliced or fibered barcodes \cite{Lesnick2015InterleavingMP,chazal2013structurestabilitypersistencemodules}.
+
+Beyond vector-space-valued persistence, generalized persistence diagrams can be constructed via M\"obius inversion of rank-type invariants in suitable symmetric monoidal or abelian categories, producing signed diagrammatic data that behaves well with respect to interleavings \cite{Patel_2018,Kim2021GeneralizedPD}. The present work is complementary to these developments: rather than generalizing the algebraic input of persistence, we focus on the analytic structure of the space of (virtual) persistence diagrams itself and on the consequences of its intrinsic metric geometry. Virtual persistence diagrams and their Banach-space linearization are developed in \cite{bubenik2022virtualpd}, and Fourier-analytic RKHS constructions in the locally compact regime are developed in \cite{fanning2025reproducingkernelhilbertspaces}.
+
+\subsection{Organization of the paper}
+
+Section~\ref{sec:background} fixes notation and reviews virtual persistence diagrams, the locally compact RKHS theory, and the Banach-space viewpoint (Subsections~\ref{subsec:background-vpd}--\ref{subsec:background-banach-rkhs}). Section~\ref{sec:classification} classifies local compactness for the Grothendieck metric group $(K(X,A),\rho)$ and identifies it with uniform discreteness of $(X/A,d_1,[A])$. Section~\ref{sec:main} develops a non--locally compact kernel theory based on Banach linearization and Gaussian measures on dual spaces, including the construction of translation-invariant kernels and reproducing kernel Hilbert spaces, global Lipschitz bounds, and random feature approximations.
+
+\section{Background and Notation}
+\label{sec:background}
+
+Throughout this paper, $(X,d,A)$ denotes a metric pair, consisting of a metric space $(X,d)$ together with a distinguished subset $A \subseteq X$. We factor through the associated pointed metric space obtained by collapsing $A$ to a single point, write $X/A$ for the resulting quotient space equipped with the induced metric and basepoint $[A]$, and freely pass between the pair $(X,d,A)$ and the pointed space $(X/A,d)$.
+
+\subsection{Virtual persistence diagrams}
+\label{subsec:background-vpd}
+
+Let $(X,d,A)$ be a metric pair. For each $x \in X$, define \begin{equation}\label{eq:dXA} d(x,A) := \inf_{a \in A} d(x,a). \end{equation} The \emph{$1$-strengthened metric} on $X$ is defined by  \begin{equation}\label{eq:d1}
+d_1(x,y) := \min\bigl(d(x,y),\, d(x,A) + d(y,A)\bigr), \qquad x,y \in X.
+\end{equation}
+Let $X/A$ denote the quotient space obtained by collapsing $A$ to a single point, denoted $[A]$. The function $d_1$ descends to a metric on $X/A$, which we again denote by $d_1$.
+
+\begin{definition}\label{def:finite-diagram}
+Let $D(X)$ denote the free commutative monoid on $X$. The quotient
+\[
+D(X,A) := D(X)/D(A)
+\]
+is called the space of \emph{finite persistence diagrams} associated to the metric pair $(X,d,A)$. The zero element is denoted by $0$.
+\end{definition}
+
+For $\alpha,\beta \in D(X,A)$, a matching between $\alpha$ and $\beta$ is an element of $D(X \times X)$ whose marginals agree with $\alpha$ and $\beta$ modulo $D(A)$. The $1$-Wasserstein distance is defined by
+\begin{equation}\label{eq:W1}
+W_1(\alpha,\beta) := \inf_{\sigma} \sum_{(x,y)\in\sigma} d_1(x,y),
+\end{equation}
+where the infimum is taken over all such matchings.
+
+The choice of $p=1$ is not arbitrary. For $p \in [1,\infty]$, define the $p$-strengthened metric
+\begin{equation}\label{eq:dp}
+d_p(x,y) := \min\bigl(d(x,y),\, (d(x,A),d(y,A))_p\bigr).
+\end{equation}
+A metric $d$ is called a $p$-metric if
+\[
+d(x,y) \le (d(x,z),d(z,y))_p \quad\text{for all } x,y,z \in X.
+\]
+
+\begin{theorem}\label{thm:p-canonical} Let $(X,d,A)$ be a metric pair and let $p \in [1,\infty]$. The $p$-Wasserstein distance $W_p[d]$ on $D(X,A)$ is translation invariant if and only if the strengthened metric $d_p$ is a $p$-metric. \end{theorem}
+
+This characterization is due to \cite{bubenik2022virtualpd}. In particular, $W_1[d]$ is translation invariant for every metric pair, whereas for metric spaces with nontrivial length geometry, translation invariance fails for all $p>1$. Since translation invariance is necessary for extending the Wasserstein distance to the Grothendieck group of diagrams, the choice $p=1$ is forced and canonical.
+
+Let $K(X,A)$ denote the Grothendieck group of the commutative monoid $D(X,A)$. Each element of $K(X,A)$ is represented by a formal difference $\alpha-\beta$ with $\alpha,\beta \in D(X,A)$. Define
+\begin{equation}\label{eq:rho}
+\rho(\alpha-\beta,\gamma-\delta) := W_1(\alpha+\delta,\gamma+\beta).
+\end{equation}
+
+\begin{theorem}\label{thm:rho}
+The function $\rho$ is a well-defined translation-invariant metric on $K(X,A)$~\cite{bubenik2022virtualpd} and extends $W_1$ along the canonical embedding $D(X,A)\hookrightarrow K(X,A)$.
+\end{theorem}
+
+Let $V(X)$ denote the free real vector space on $X$ and define $V(X,A):=V(X)/V(A)$. \cite{bubenik2022virtualpd} defines a canonical norm $\|\cdot\|_{W_1}$ on $V(X,A)$ extending $\rho$ on $K(X,A)$. Let $\widehat V(X,A)$ denote the Banach completion.
+
+\begin{theorem}\label{thm:BE-chain}
+There is a chain of isometric embeddings~\cite{bubenik2022virtualpd}
+\[
+(D(X,A),W_1)\hookrightarrow (K(X,A),\rho) \hookrightarrow (V(X,A),\|\cdot\|_{W_1}) \hookrightarrow (\widehat V(X,A),\|\cdot\|_{W_1}).
+\]
+\end{theorem}
+
+\subsection{Reproducing Kernel Hilbert Spaces for Virtual Persistence Diagrams}
+\label{subsec:background-lc-rkhs}
+
+Assume that $(X,d,A)$ is finite. Then the group of virtual persistence diagrams
+admits a canonical identification
+\[
+K(X,A)\cong \mathbb{Z}^{|X\setminus A|}
+\]
+as a discrete locally compact abelian group, whose Pontryagin dual is the torus
+$\mathbb{T}^{|X\setminus A|}$ equipped with normalized Haar measure. Characters are
+given by
+\[
+\chi_\theta(\gamma) := e^{i\langle \gamma,\theta\rangle},
+\qquad
+\theta\in\mathbb{T}^{|X\setminus A|},\ \gamma\in K(X,A).
+\]
+
+Following \cite{fanning2025reproducingkernelhilbertspaces}, the quotient metric space $(X/A,d_1)$ is modeled by a finite connected weighted graph whose shortest-path metric agrees with $d_1$. The associated graph Laplacian induces a nonnegative Dirichlet symbol
+\[
+\lambda:\mathbb{T}^{|X\setminus A|}\to[0,\infty),
+\]
+which quantifies the oscillation of characters with respect to the Wasserstein-lifted metric on $K(X,A)$.
+
+For each $t>0$, define a finite positive measure on $\mathbb{T}^{|X\setminus A|}$ by
+\[
+d\nu_t(\theta) := e^{-t\lambda(\theta)}\,d\mu(\theta),
+\]
+where $\mu$ denotes Haar measure. The corresponding Fourier--Stieltjes transform defines a translation-invariant positive definite kernel
+\[
+k_t(\gamma,\eta)
+:= \int_{\mathbb{T}^{|X\setminus A|}} \chi_\theta(\gamma-\eta)\,d\nu_t(\theta),
+\qquad
+\gamma,\eta\in K(X,A),
+\]
+and hence a reproducing kernel Hilbert space $H_t$ of functions on $K(X,A)$.
+
+The main analytic results of \cite{fanning2025reproducingkernelhilbertspaces} provide explicit global Lipschitz bounds for functions in $H_t$ with respect to the Grothendieck metric $\rho$. In spectral form, one obtains the following estimate.
+
+\begin{corollary}[Spectral form {\cite[Corollary~2]{fanning2025reproducingkernelhilbertspaces}}]
+For every $t>0$ and $f\in H_t$,
+\[
+\mathrm{Lip}_\rho(f)
+\le
+\frac{\pi}{d_{\min}\sqrt{2w_{\min}}}\,
+\|f\|_{H_t}
+\left(
+\int_{\mathbb{T}^{|X\setminus A|}}
+\lambda(\theta)\,e^{-t\lambda(\theta)}\,d\mu(\theta)
+\right)^{1/2},
+\]
+where $w_{\min}$ and $d_{\min}$ are the minimal edge weight and minimal edge length, respectively.
+\end{corollary}
+
+This bound admits a purely geometric reformulation in terms of phase functions on $(X/A,d_1)$.
+
+\begin{corollary}[Geometric form {\cite[Corollary~3]{fanning2025reproducingkernelhilbertspaces}}]
+For every $t>0$ and $f\in H_t$,
+\[
+\mathrm{Lip}_\rho(f)
+\le
+\|f\|_{H_t}
+\left(
+\int_{\mathbb{T}^{|X\setminus A|}}
+\mathrm{Lip}_{d_1}(\phi_\theta)^2\,
+\exp\!\left(
+-\,t\,\frac{8w_{\min}d_{\min}^2}{\pi^4}\,
+\mathrm{Lip}_{d_1}(\phi_\theta)^2
+\right)
+\,d\mu(\theta)
+\right)^{1/2},
+\]
+where $\phi_\theta$ denotes the phase function associated with $\chi_\theta$.
+\end{corollary}
+
+\subsection{Reproducing kernel Hilbert spaces from Banach spaces}
+\label{subsec:background-banach-rkhs}
+
+Let $X$ be a real Banach space with dual $X^\ast$. A bounded linear operator $R\colon X^\ast \to X$ is called \emph{symmetric and positive} if
+\[
+\langle Rx^\ast,y^\ast\rangle=\langle Ry^\ast,x^\ast\rangle,
+\qquad
+\langle Rx^\ast,x^\ast\rangle\ge 0
+\]
+for all $x^\ast,y^\ast\in X^\ast$. Such an operator induces a symmetric positive definite kernel on $X^\ast$ by
+\[
+k_R(x^\ast,y^\ast):=\langle Rx^\ast,y^\ast\rangle.
+\]
+
+\begin{definition}\label{def:HR}
+Let $H_R$ denote the Hilbert space obtained by completing $\mathrm{ran}(R)\subseteq X$ with respect to the inner product
+\[
+\langle Rx^\ast,Ry^\ast\rangle_{H_R}:=\langle Rx^\ast,y^\ast\rangle, \qquad x^\ast,y^\ast\in X^\ast.
+\]
+\end{definition}
+
+The kernel $k_R$ defines a reproducing kernel Hilbert space on $X^\ast$.
+
+\begin{theorem}\label{thm:operator-rkhs}
+The kernel $k_R$ is positive definite, and the associated reproducing kernel Hilbert space coincides isometrically with $H_R$~\cite{vakhania1987probability}.
+\end{theorem}
+
+\section{Classification of Virtual Persistence Diagrams}
+\label{sec:classification}
+
+In this section we classify when the metric abelian group of virtual persistence diagrams $\bigl(K(X,A),\rho\bigr)$ is locally compact. The classification is rigid: local compactness occurs if and only if the metric topology is discrete.
+
+\begin{theorem}\label{thm:classification}
+Let $(X,d,A)$ be a metric pair and let $\rho$ denote the metric lift on $K(X,A)$. The group $\bigl(K(X,A),\rho\bigr)$ is locally compact if and only if $\bigl(K(X,A),\rho\bigr)$ is a discrete topological group.
+\end{theorem}
+
+\begin{proof}
+We first verify that the metric $\rho$ induces a Hausdorff topological group structure on $K(X,A)$. Translation invariance implies that for each $h\in K(X,A)$ the map $T_h\colon g\mapsto g+h$ satisfies
+\[
+\rho(T_h(g),T_h(g'))=\rho(g+h,g'+h)=\rho(g,g'),
+\]
+so $T_h$ is an isometry. Moreover,
+\[
+\rho(-g,-g')=\rho(g,g')
+\]
+for all $g,g'\in K(X,A)$, so inversion is also an isometry. To verify joint continuity of addition, observe that for all $g,g',h,h'\in K(X,A)$,
+\[
+\rho(g+h,g'+h') \le \rho(g+h,g'+h)+\rho(g'+h,g'+h') = \rho(g,g')+\rho(h,h'),
+\]
+where the equality follows from translation invariance. Thus addition is jointly continuous, and the metric topology makes $K(X,A)$ into a Hausdorff topological abelian group.
+
+We next identify the algebraic structure of $K(X,A)$. The commutative monoid $D(X)$ is the free commutative monoid on the set $X$. The quotient $D(X,A)=D(X)/D(A)$ identifies all generators supported in $A$ with $0$ and leaves the generators in $X\setminus A$ free, and is therefore the free commutative monoid on $X\setminus A$. By the universal property of Grothendieck groups, its group completion is canonically isomorphic to the free abelian group on $X\setminus A$, that is,
+\[
+K(X,A)\cong \bigoplus_{x\in X\setminus A}\mathbb{Z}.
+\]
+
+Assume first that $\bigl(K(X,A),\rho\bigr)$ is discrete. Then the singleton $\{0\}$ is an open neighborhood of the identity. Since finite sets are compact in a Hausdorff space, $\{0\}$ is a compact neighborhood of the identity, and therefore $\bigl(K(X,A),\rho\bigr)$ is locally compact.
+
+Conversely, assume that $\bigl(K(X,A),\rho\bigr)$ is locally compact. Because $\rho$ is a metric, the topology is Hausdorff. By the rigidity theorem for Hausdorff locally compact group topologies on free abelian groups~\cite{morris1977locallycompact}, any such topology must be discrete. Applying this result to $K(X,A)$ shows that $\bigl(K(X,A),\rho\bigr)$ is discrete.
+
+Finally, discreteness of a metric space is equivalent to the identity $\{0\}$ being open, which in turn is equivalent to the existence of $\varepsilon>0$ such that $B_{\rho}(0,\varepsilon)=\{0\}$. By translation invariance of $\rho$, this holds if and only if $B_{\rho}(g,\varepsilon)=\{g\}$ for all $g\in K(X,A)$, which is equivalent to the uniform bound $\rho(g,0)\ge\varepsilon$ for all $g\neq 0$.
+\end{proof}
+
+Theorem~\ref{thm:classification} isolates a dichotomy that will be used repeatedly. In particular, any approach that relies on analytic structure available only in locally compact settings applies exclusively in the discrete regime. Consequently, the constructions of reproducing kernel Hilbert spaces for virtual persistence diagrams developed in~\cite{fanning2025reproducingkernelhilbertspaces} cannot be invoked to treat the non-discrete case, and the remainder of the paper develops tools that remain effective without local compactness.
+
+\begin{corollary}\label{cor:input-output-discrete}
+Let $(X,d,A)$ be a metric pair, let $d_1$ be the $1$-strengthened metric on $X/A$, and let $\rho$ be the Grothendieck metric on $K(X,A)$. The following are equivalent.
+\begin{enumerate}
+\item The metric group $\bigl(K(X,A),\rho\bigr)$ is locally compact.
+\item The metric group $\bigl(K(X,A),\rho\bigr)$ is discrete.
+\item The pointed metric space $(X/A,d_1)$ is uniformly discrete, that is, the exists $\varepsilon>0$ such that
+\[
+d_1(u,v)\ge \varepsilon \qquad \text{for all distinct } u,v\in X/A .
+\]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The equivalence (1)$\iff$(2) is Theorem~\ref{thm:classification}. We prove (2)$\iff$(3).
+
+For each $u\in X/A\setminus\{[A]\}$, let $e_u\in D(X,A)$ denote the singleton diagram supported at $u$. We claim that for all distinct $u,v\in X/A$,
+\begin{equation}\label{eq:singleton-W1}
+W_1(e_u,e_v)=d_1(u,v).
+\end{equation}
+Write $\pi\colon X\to X/A$ for the quotient map and choose representatives $x,y\in X\setminus A$ of $u$ and $v$, respectively.
+
+We first prove the upper bound $W_1(e_u,e_v)\le d_1(u,v)$. Matching $x$ directly to $y$ gives an admissible matching of cost $d(x,y)$. For the alternative route through $A$, fix $\eta>0$ and choose $a,a'\in A$ such that
+\[
+d(x,a)\le d(x,A)+\eta, \qquad d(y,a')\le d(y,A)+\eta,
+\]
+which is possible by the definition of the infimum in \eqref{eq:dXA}. Matching $x$ to $a$ and $a'$ to $y$ yields an admissible matching whose cost is at most $d(x,A)+d(y,A)+2\eta$. Taking the infimum over admissible matchings and then letting $\eta\downarrow 0$ gives
+\[
+W_1(e_u,e_v)\le \min\bigl(d(x,y),\, d(x,A)+d(y,A)\bigr)=d_1(u,v).
+\]
+
+For the reverse inequality, let $\sigma$ be any admissible matching between $e_u$ and $e_v$ in the definition of $W_1$. Pushing $\sigma$ forward along $\pi\times\pi$ produces an element $\bar\sigma\in D\bigl((X/A)\times (X/A)\bigr)$ whose marginals agree exactly with $e_u$ and $e_v$ after allowing occurrences of points in $A$ to be recorded as occurrences of the basepoint $[A]$. The cost of $\bar\sigma$, computed using the metric $d_1$ on $X/A$, is at most the cost of $\sigma$: if $a\in A$, then
+\[
+d_1(\pi(x),[A])=d(x,A)\le d(x,a)=d_1(\pi(x),\pi(a)),
+\]
+and similarly in the second coordinate, so replacing occurrences of $a$ by $[A]$ cannot increase any summand. Therefore it suffices to lower bound the cost of
+$\bar\sigma$.
+
+Since $\bar\sigma$ is a matching between the singleton diagrams $e_u$ and $e_v$ in $X/A$ allowing occurrences of $[A]$, its marginals have the form
+\[
+\mathrm{pr}_{1\#}\bar\sigma = e_u + m\,e_{[A]}, \qquad \mathrm{pr}_{2\#}\bar\sigma = e_v + m\,e_{[A]}
+\]
+for some $m\in\mathbb{N}$. Consequently, every pair $(s,t)$ appearing in $\bar\sigma$ satisfies $s\in\{u,[A]\}$ and $t\in\{v,[A]\}$. Thus the only pairs of positive cost that can appear are $(u,v)$, $(u,[A])$, and $([A],v)$. If $(u,v)$ appears, then the total cost is at least $d_1(u,v)$. Otherwise, the marginal constraints force both $(u,[A])$ and $([A],v)$ to appear at least once, in which case the total cost is at least $d_1(u,[A])+d_1([A],v)\ge d_1(u,v)$ by the triangle inequality for $d_1$.
+
+In either case, the total cost of $\bar\sigma$ is at least $d_1(u,v)$. Since the pushforward along $\pi\times\pi$ does not increase cost, the total cost of $\sigma$ is also at least $d_1(u,v)$. Taking the infimum over all admissible matchings $\sigma$ gives $W_1(e_u,e_v)\ge d_1(u,v)$. Together with the upper bound, this proves \eqref{eq:singleton-W1}.
+
+Assume that (3) fails. Then there exist distinct $u_n,v_n\in X/A$ with $d_1(u_n,v_n)\to 0$. Let $g_n:=e_{u_n}-e_{v_n}\in K(X,A)$. By \eqref{eq:singleton-W1},
+\[
+\rho(g_n,0)=\rho(e_{u_n}-e_{v_n},0)=W_1(e_{u_n},e_{v_n})=d_1(u_n,v_n)\to 0,
+\]
+so $0$ is not isolated and $\bigl(K(X,A),\rho\bigr)$ is not discrete.
+
+Conversely, assume that (3) holds with constant $\varepsilon>0$. Let $g\in K(X,A)\setminus\{0\}$ and write $g=\alpha-\beta$ with $\alpha,\beta\in D(X,A)$. Since $g\neq 0$, the diagrams $\alpha$ and $\beta$ are distinct in $D(X,A)$. Consider any admissible matching $\sigma$ between $\alpha$ and $\beta$ and push it forward to a matching $\bar\sigma$ on $X/A$ as above. If every pair $(u,v)$ in $\bar\sigma$ satisfied $u=v$, then the marginals of $\bar\sigma$ would coincide exactly, forcing $\alpha=\beta$ in $D(X,A)$, a contradiction. Therefore $\bar\sigma$ contains at least one pair $(u,v)$ with $u\neq v$ in $X/A$. By (3), this pair has cost $d_1(u,v)\ge\varepsilon$, and hence the total cost of $\bar\sigma$ is at least $\varepsilon$. Since the pushforward does not increase cost, the total cost of $\sigma$ is also at least $\varepsilon$. Taking the infimum over matchings yields $W_1(\alpha,\beta)\ge\varepsilon$, and therefore
+\[
+\rho(g,0)=\rho(\alpha-\beta,0)=W_1(\alpha,\beta)\ge \varepsilon.
+\]
+Thus $\{0\}$ is open and $\bigl(K(X,A),\rho\bigr)$ is discrete.
+\end{proof}
+
+\section{Main Results}
+\label{sec:main}
+
+Throughout this section, $(X,d,A)$ denotes a metric pair and all constructions are carried out in the $1$--Wasserstein setting. We write $(K(X,A),\rho)$ for the Grothendieck group of virtual persistence diagrams equipped with its canonical translation-invariant metric $\rho$, and we define
+\[
+B := \widehat V(X,A)
+\]
+to be the Banach space obtained as the $\|\cdot\|_{W_1}$--completion of $K(X,A)$. By~\cite[Section~7]{bubenik2022virtualpd}, the space $B$ is canonically isometric to the Lipschitz-free (Arens--Eells) Banach space $\mathcal F(X/A,d_1)$ over the pointed metric space $(X/A,d_1,[A])$.
+
+\subsection{Hypotheses}
+\label{subsec:main-hypotheses}
+
+All results in this section are proved under the following standing assumptions.
+
+\begin{definition}\label{def:standing-hypotheses}
+The \emph{standing hypotheses} are:
+\begin{enumerate}
+\item[(H1)] The pointed metric space $(X/A,d_1,[A])$ is separable.
+\item[(H2)] The pointed metric space $(X/A,d_1,[A])$ is not uniformly discrete.
+\end{enumerate}
+\end{definition}
+
+By Corollary~\ref{cor:input-output-discrete}, assumption~\emph{(H2)} is equivalent to $(K(X,A),\rho)$ being non-discrete and hence non--locally compact. In particular, the locally compact abelian (LCA) framework based on Pontryagin duality and Haar integration applies only in the complementary uniformly discrete regime.
+
+Under assumption (H2), the metric group $(K(X,A),\rho)$ fails to be locally compact. Indeed, Corollary~\ref{cor:input-output-discrete} shows that (H2) implies non-discreteness of $(K(X,A),\rho)$, which in this context already precludes local compactness. As a consequence, the classical harmonic-analytic framework for locally compact abelian groups—most notably Pontryagin duality and Bochner-type representation theorems for continuous translation-invariant positive definite kernels—cannot be applied, since these results rely essentially on the existence of Haar measure. Therefore, the LCA-based theory recalled in Section~\ref{subsec:background-lc-rkhs} does not apply under (H2).
+
+\subsection{Structural consequences}
+\label{subsec:main-structural}
+
+\begin{lemma}\label{lem:infinite-rank}
+Under assumption~\emph{(H2)}, the set $X\setminus A$ is infinite. Consequently, the abelian group $K(X,A)$ has infinite rank and the Banach space $B$ is infinite-dimensional.
+\end{lemma}
+
+\begin{proof}
+If $X\setminus A$ were finite, then $X/A$ would be a finite metric space and therefore uniformly discrete, contradicting~\emph{(H2)}. Since $K(X,A)$ is the free abelian group on the set $X\setminus A$, it follows that $K(X,A)$ has infinite rank, and its Banach completion $B$ is infinite-dimensional.
+\end{proof}
+
+\begin{lemma}\label{lem:B-separable}
+Under assumption~\emph{(H1)}, the Banach space $B$ is separable.
+\end{lemma}
+
+\begin{proof}
+By~\cite[Corollary~7.10]{bubenik2022virtualpd}, the space $B$ is canonically isometric to the Lipschitz-free Banach space $\mathcal F(X/A,d_1)$. Lipschitz-free Banach spaces over separable pointed metric spaces are separable; see~\cite[Section~2]{weaver2018lipschitz}. The claim follows directly from~\emph{(H1)}.
+\end{proof}
+
+\subsection{Gaussian kernels induced by Hilbert embeddings}
+\label{subsec:main-rkhs}
+
+Let $H$ be a separable real Hilbert space and let $J\colon B\to H$ be a bounded linear operator. Fix a bounded, self-adjoint, positive, trace-class operator
+\[
+\Sigma \in \mathcal L(\overline{\mathrm{ran}(J)}).
+\]
+Let $\gamma_{J,\Sigma}$ denote the centered Gaussian Radon probability measure on $\overline{\mathrm{ran}(J)}$ with covariance operator $\Sigma$, characterized by
+\[
+\int_{\overline{\mathrm{ran}(J)}} e^{i\langle h,u\rangle_{\overline{\mathrm{ran}(J)}}}\,d\gamma_{J,\Sigma}(u)
+=
+\exp\!\left(-\tfrac12\langle \Sigma h,h\rangle_{\overline{\mathrm{ran}(J)}}\right),
+\qquad h\in \overline{\mathrm{ran}(J)}.
+\]
+
+Define the bounded linear operator
+\[
+\widetilde J^\ast\colon \overline{\mathrm{ran}(J)}\longrightarrow B^\ast,
+\qquad
+\widetilde J^\ast(u)(x):=\langle Jx,u\rangle_H,
+\]
+and set
+\[
+E_{J,\Sigma}:=\widetilde J^\ast(\overline{\mathrm{ran}(J)})\subseteq B^\ast
+\]
+equipped with the subspace norm inherited from $B^\ast$. Define the pushforward measure
+\[
+\mu_{J,\Sigma}:=(\widetilde J^\ast)_\#\gamma_{J,\Sigma},
+\]
+which is a Borel probability measure on the separable Banach space $E_{J,\Sigma}$.
+
+\begin{lemma}\label{lem:muJ-sigma}
+The measure $\mu_{J,\Sigma}$ is a centered Gaussian Radon probability measure on $E_{J,\Sigma}$. Moreover, for $\ell\sim\mu_{J,\Sigma}$ and all $x,y\in B$,
+\[
+\mathbb E[\ell(x)\ell(y)]
+=
+\langle \Sigma (Jx),Jy\rangle_H
+=
+\langle Q_{J,\Sigma}x,y\rangle_{B,B^\ast},
+\qquad
+Q_{J,\Sigma}:=J^\ast\Sigma J\colon B\to B^\ast .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $\overline{\mathrm{ran}(J)}$ is Polish and $\gamma_{J,\Sigma}$ is Radon, its pushforward under the continuous linear map $\widetilde J^\ast$ is a Radon probability measure on $E_{J,\Sigma}$. Gaussianity follows because $\ell=\widetilde J^\ast(u)$ with $u\sim\gamma_{J,\Sigma}$, and continuous linear images of Gaussian random variables are Gaussian. The covariance identity follows directly from the definition of $\widetilde J^\ast$.
+\end{proof}
+
+For $t>0$, define the scaled measure
+\[
+\mu_{J,\Sigma,t}:=(\sqrt t\,\mathrm{id})_\#\mu_{J,\Sigma}
+\]
+and the kernel
+\begin{equation}\label{eq:kJt-sigma}
+k_{J,\Sigma,t}(x,y)
+:=
+\int_{E_{J,\Sigma}} e^{i\,\ell(x-y)}\,d\mu_{J,\Sigma,t}(\ell),
+\qquad x,y\in B.
+\end{equation}
+Equivalently, since $\ell$ is linear,
+\[
+k_{J,\Sigma,t}(x,y)
+=
+\int_{E_{J,\Sigma}} e^{i\,\ell(x)}\,e^{-i\,\ell(y)}\,d\mu_{J,\Sigma,t}(\ell).
+\]
+
+\begin{theorem}\label{thm:kJt-sigma}
+For each $t>0$, the kernel $k_{J,\Sigma,t}$ is continuous, translation invariant, and positive definite on $B$. Moreover,
+\begin{equation}\label{eq:kJt-sigma}
+\begin{aligned}
+k_{J,\Sigma,t}(x,y)
+&=
+\exp\!\left(-\frac t2\|\Sigma^{1/2}J(x-y)\|_{\overline{\mathrm{ran}(J)}}^2\right)
+\\
+&=
+\exp\!\left(
+-\frac t2\langle Q_{J,\Sigma}(x-y),x-y\rangle_{B,B^\ast}
+\right).
+\end{aligned}
+\end{equation}
+for all $x,y\in B$.
+\end{theorem}
+
+\begin{proof}
+Let $h=x-y\in B$. By the characteristic function identity for $\gamma_{J,\Sigma}$ with
+$h'=\sqrt t\,Jh\in \overline{\mathrm{ran}(J)}$,
+\begin{equation}
+\begin{aligned}
+\int_{\overline{\mathrm{ran}(J)}}
+\exp\!\bigl(i\langle \sqrt t\,Jh,u\rangle_{\overline{\mathrm{ran}(J)}}\bigr)
+\,d\gamma_{J,\Sigma}(u)
+&=
+\exp\!\left(-\frac t2\langle \Sigma Jh,Jh\rangle_{\overline{\mathrm{ran}(J)}}\right)
+\\
+&=
+\exp\!\left(-\frac t2\|\Sigma^{1/2}Jh\|_{\overline{\mathrm{ran}(J)}}^2\right).
+\end{aligned}
+\end{equation}
+Since $\ell=\widetilde J^\ast(u)$ satisfies $\ell(h)=\langle Jh,u\rangle_H$, the integral
+representation~\eqref{eq:kJt-sigma} yields the claimed closed form. Translation invariance
+is immediate.
+
+For positive definiteness, using the equivalent representation
+$k_{J,\Sigma,t}(x,y)=\int e^{i\ell(x)}e^{-i\ell(y)}\,d\mu_{J,\Sigma,t}(\ell)$, we compute
+\begin{equation}
+\begin{aligned}
+\sum_{j,k} c_j\overline{c_k}\,k_{J,\Sigma,t}(x_j,x_k)
+&=
+\int_{E_{J,\Sigma}}
+\left(\sum_j c_j e^{i\,\ell(x_j)}\right)
+\overline{\left(\sum_k c_k e^{i\,\ell(x_k)}\right)}
+\,d\mu_{J,\Sigma,t}(\ell)
+\\
+&=
+\int_{E_{J,\Sigma}}
+\Bigl|\sum_j c_j e^{i\,\ell(x_j)}\Bigr|^2
+\,d\mu_{J,\Sigma,t}(\ell)
+\;\ge\; 0 .
+\end{aligned}
+\end{equation}
+Continuity follows from the closed form.
+\end{proof}
+
+Let $H_{J,\Sigma,t}$ denote the reproducing kernel Hilbert space associated with $k_{J,\Sigma,t}$. Restriction along the canonical isometric embedding $K(X,A)\hookrightarrow B$ yields a Hilbert space of functions on $K(X,A)$.
+
+\begin{theorem}\label{thm:lipschitz-main-sigma}
+For every $f\in H_{J,\Sigma,t}$,
+\[
+\mathrm{Lip}_{\rho}(f|_{K(X,A)})
+\le
+\sqrt t\,\|\Sigma^{1/2}J\|\,\|f\|_{H_{J,\Sigma,t}}.
+\]
+\end{theorem}
+
+\begin{proof}
+Define
+\[
+\delta_{J,\Sigma,t}(x,y)^2
+:=
+\|k_{J,\Sigma,t}(\cdot,x)-k_{J,\Sigma,t}(\cdot,y)\|_{H_{J,\Sigma,t}}^2
+=
+2-2k_{J,\Sigma,t}(x,y).
+\]
+Let $h=x-y$ and set $u=\tfrac t2\|\Sigma^{1/2}Jh\|_{\overline{\mathrm{ran}(J)}}^2$. Using $1-e^{-u}\le u$ yields
+\[
+\delta_{J,\Sigma,t}(x,y)^2
+\le
+t\|\Sigma^{1/2}Jh\|_{\overline{\mathrm{ran}(J)}}^2
+\le
+t\|\Sigma^{1/2}J\|^2\|x-y\|_{W_1}^2.
+\]
+For $\alpha,\beta\in K(X,A)$, the reproducing property and the Cauchy--Schwarz inequality give
+\[
+|f(\alpha)-f(\beta)|
+\le
+\|f\|_{H_{J,\Sigma,t}}\,
+\delta_{J,\Sigma,t}(\iota(\alpha),\iota(\beta))
+\le
+\sqrt t\,\|\Sigma^{1/2}J\|\,\|f\|_{H_{J,\Sigma,t}}\,\rho(\alpha,\beta).
+\]
+\end{proof}
+
+\subsection{Comparison of covariance structures}
+\label{subsec:main-comparison}
+
+\begin{proposition}\label{prop:covariance-invariance}
+Let $J\colon B\to H$ be a bounded linear operator into a Hilbert space $H$, and let $\Sigma$ be a bounded, self-adjoint, positive, trace-class operator on $\overline{\mathrm{ran}(J)}\subseteq H.$ Let $U\colon H\to H$ be a surjective Hilbert space isometry satisfying $U(\overline{\mathrm{ran}(J)})=\overline{\mathrm{ran}(J)}$. Then for every $t>0$,
+\[
+k_{UJ,\,U\Sigma U^\ast,\,t}=k_{J,\Sigma,t}.
+\]
+In particular, if $U\Sigma U^\ast=\Sigma$, then $k_{UJ,\Sigma,t}=k_{J,\Sigma,t}$. Equivalently, the kernel $k_{J,\Sigma,t}$ depends only on the covariance operator
+\[
+Q_{J,\Sigma}:=J^\ast\Sigma J\colon B\to B^\ast .
+\]
+\end{proposition}
+
+\begin{proof}
+For all $x,y\in B$,
+\[
+k_{UJ,\,U\Sigma U^\ast,\,t}(x,y)
+=
+\exp\!\left(
+-\frac t2\bigl\|(U\Sigma U^\ast)^{1/2}UJ(x-y)\bigr\|_{H}^2
+\right).
+\]
+Since $\Sigma$ is positive self-adjoint on $\overline{\mathrm{ran}(J)}$ and $U(\overline{\mathrm{ran}(J)})=\overline{\mathrm{ran}(J)}$, functional calculus gives
+\[
+(U\Sigma U^\ast)^{1/2}=U\Sigma^{1/2}U^\ast \quad \text{on } \overline{\mathrm{ran}(J)}.
+\]
+Therefore, for all $h\in B$,
+\[
+\bigl\|(U\Sigma U^\ast)^{1/2}UJh\bigr\|_{H}
+=
+\|U\Sigma^{1/2}Jh\|_{H}
+=
+\|\Sigma^{1/2}Jh\|_{H},
+\]
+which proves the claim. The dependence on $Q_{J,\Sigma}$ follows from
+\[
+\|\Sigma^{1/2}J(x-y)\|_{H}^2
+=
+\langle \Sigma J(x-y),J(x-y)\rangle_{H}
+=
+\langle Q_{J,\Sigma}(x-y),x-y\rangle_{B,B^\ast}.
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:covariance-comparison}
+Let $J_1\colon B\to H_1$ and $J_2\colon B\to H_2$ be bounded linear maps into Hilbert spaces, and let $\Sigma_1$ and $\Sigma_2$ be bounded, self-adjoint, positive, trace-class operators on $H_{J_1}$ and $H_{J_2}$, respectively. Assume there exist constants $m,M>0$ such that for all $x\in B$,
+\begin{equation}\label{eq:SigmaJ-equivalence}
+m\|\Sigma_1^{1/2}J_1 x\|_{H_1}
+\le
+\|\Sigma_2^{1/2}J_2 x\|_{H_2}
+\le
+M\|\Sigma_1^{1/2}J_1 x\|_{H_1}.
+\end{equation}
+Then for all $t>0$ and all $x,y\in B$,
+\begin{equation}\label{eq:k-comparison-sigma}
+e^{-\frac t2 M^2\|\Sigma_1^{1/2}J_1(x-y)\|^2}
+\le
+k_{J_2,\Sigma_2,t}(x,y)
+\le
+e^{-\frac t2 m^2\|\Sigma_1^{1/2}J_1(x-y)\|^2}.
+\end{equation}
+Moreover, for every $R_0>0$ the induced RKHS metrics satisfy explicit bi-Lipschitz bounds on the region
+\[
+\Omega_{R_0}:=\{(x,y)\in B\times B:\ \|\Sigma_1^{1/2}J_1(x-y)\|\le R_0\}:
+\]
+\begin{equation}\label{eq:delta-bilip-sigma}
+\begin{aligned}
+m\sqrt t\,e^{-\frac t4 M^2 R_0^2}\,
+\|\Sigma_1^{1/2}J_1(x-y)\|
+&\le
+\delta_{J_2,\Sigma_2,t}(x,y)
+\\
+&\le
+M\sqrt t\,\|\Sigma_1^{1/2}J_1(x-y)\|,
+\qquad (x,y)\in\Omega_{R_0}.
+\end{aligned}
+\end{equation}
+In particular, $\delta_{J_1,\Sigma_1,t}$ and $\delta_{J_2,\Sigma_2,t}$ are bi-Lipschitz equivalent on $\Omega_{R_0}$ with constants depending only on $(m,M,t,R_0)$.
+\end{proposition}
+
+\begin{proof}
+The kernel bounds~\eqref{eq:k-comparison-sigma} follow immediately from~\eqref{eq:SigmaJ-equivalence} and the closed form
+\[
+k_{J,\Sigma,t}(x,y)=\exp\!\left(-\frac t2\|\Sigma^{1/2}J(x-y)\|^2\right).
+\]
+
+For the metric bounds, write $h=x-y$ and set
+\[
+a:=\tfrac t2\|\Sigma_2^{1/2}J_2 h\|_{H_2}^2.
+\]
+Then
+\[
+\delta_{J_2,\Sigma_2,t}(x,y)^2=2(1-e^{-a}).
+\]
+Using $1-e^{-a}\le a$ gives
+\[
+\delta_{J_2,\Sigma_2,t}(x,y)^2
+\le
+t\|\Sigma_2^{1/2}J_2 h\|_{H_2}^2
+\le
+tM^2\|\Sigma_1^{1/2}J_1 h\|_{H_1}^2.
+\]
+For the lower bound, use $1-e^{-a}\ge a e^{-a}$ for $a\ge0$ to obtain
+\[
+\delta_{J_2,\Sigma_2,t}(x,y)^2
+\ge
+t\|\Sigma_2^{1/2}J_2 h\|_{H_2}^2 e^{-a}
+\ge
+tm^2\|\Sigma_1^{1/2}J_1 h\|_{H_1}^2
+\exp\!\left(-\frac t2\|\Sigma_2^{1/2}J_2 h\|_{H_2}^2\right).
+\]
+If $(x,y)\in\Omega_{R_0}$ then $\|\Sigma_2^{1/2}J_2 h\|\le MR_0$, which yields the stated bound.
+\end{proof}
+
+\subsection{Random Fourier features}
+\label{subsec:main-rff}
+
+Fix $t>0$ and let $J\colon B\to H$ and $\Sigma$ be as in Section~\ref{subsec:main-rkhs}, with associated centered Gaussian Radon probability measure $\gamma_{J,\Sigma}$ on $\overline{\mathrm{ran}(J)}$ and pushforward measure $\mu_{J,\Sigma}$ on $E_{J,\Sigma}\subseteq B^\ast$. Let $u_1,\dots,u_R$ be independent samples from $\gamma_{J,\Sigma}$ and define
+\[
+\Phi_R(x)
+:=
+\frac{1}{\sqrt R}
+\bigl(
+e^{i\sqrt t\,\langle Jx,u_1\rangle_H},\dots,
+e^{i\sqrt t\,\langle Jx,u_R\rangle_H}
+\bigr)\in\mathbb C^R.
+\]
+For $x,y\in B$, set
+\[
+\widehat k_R(x,y)
+=
+\frac1R\sum_{r=1}^R e^{i\sqrt t\,\langle J(x-y),u_r\rangle_H}.
+\]
+
+\begin{proposition}\label{prop:rff-sigma}
+For all $x,y\in B$,
+\[
+\mathbb E\,\widehat k_R(x,y)=k_{J,\Sigma,t}(x,y),
+\qquad
+\mathbb E\|\Phi_R(x)-\Phi_R(y)\|_{\ell^2}^2
+=
+\delta_{J,\Sigma,t}(x,y)^2.
+\]
+Moreover, for every $\varepsilon>0$,
+\[
+\mathbb P\bigl(|\widehat k_R(x,y)-k_{J,\Sigma,t}(x,y)|>\varepsilon\bigr)
+\le
+4\exp\!\left(-\frac{R\varepsilon^2}{4}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+The expectation identities follow directly from the characteristic function of $\gamma_{J,\Sigma}$ applied to $\sqrt t\,J(x-y)\in \overline{\mathrm{ran}(J)}$. The concentration bound follows from Hoeffding’s inequality since each summand has real and imaginary parts in $[-1,1]$.
+\end{proof}
+
+\begin{lemma}\label{lem:phi-Lipschitz-sigma}
+For each $r\in\{1,\dots,R\}$, the map $x\mapsto e^{i\sqrt t\,\langle Jx,u_r\rangle_H}$ is $\sqrt t\,\|J^\ast u_r\|_{B^\ast}$--Lipschitz on $(B,\|\cdot\|_{W_1})$.
+\end{lemma}
+
+\begin{proof}
+For $x,y\in B$,
+\begin{equation}
+\begin{aligned}
+\bigl|e^{i\sqrt t\,\langle Jx,u_r\rangle_H}
+      -e^{i\sqrt t\,\langle Jy,u_r\rangle_H}\bigr|
+&\le
+\sqrt t\,\bigl|\langle J(x-y),u_r\rangle_H\bigr|
+\\
+&=
+\sqrt t\,\bigl|\langle x-y,J^\ast u_r\rangle_{B,B^\ast}\bigr|
+\\
+&\le
+\sqrt t\,\|J^\ast u_r\|_{B^\ast}\,\|x-y\|_{W_1}.
+\end{aligned}
+\end{equation}
+\end{proof}
+
+\begin{corollary}\label{cor:rff-finite-sigma}
+Let $\{x_1,\dots,x_N\}\subset B$ and $\delta\in(0,1)$. If
+\[
+R\ge \frac{4}{\varepsilon^2}\log\!\left(\frac{4N^2}{\delta}\right),
+\]
+then with probability at least $1-\delta$,
+\[
+\max_{1\le i,j\le N}
+|\widehat k_R(x_i,x_j)-k_{J,\Sigma,t}(x_i,x_j)|
+\le
+\varepsilon.
+\]
+\end{corollary}
+
+\section{Experiments and Results}\label{sec:experiments-and-results}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper develops a kernel-based analytic framework for virtual persistence diagrams that is intrinsically compatible with the metric geometry induced by the Wasserstein--$1$ lift. The first contribution is a rigid classification of when the Grothendieck metric group $(K(X,A),\rho)$ admits the classical tools of harmonic analysis. Theorem~\ref{thm:classification} shows that local compactness holds if and only if the metric topology is discrete, and Corollary~\ref{cor:input-output-discrete} identifies this regime precisely with uniform discreteness of the pointed metric space $(X/A,d_1,[A])$. Consequently, Haar measure, Pontryagin duality, and torus-based Fourier analysis are available only in uniformly discrete settings. This result isolates a fundamental obstruction: in the generic non--uniformly discrete case, virtual persistence diagram groups fall outside the scope of locally compact harmonic analysis.
+
+The second contribution is a canonical analytic replacement that remains valid in this non--locally compact regime. Using the Bubenik--Elchesen linearization $K(X,A)\hookrightarrow B=\widehat V(X,A)$, canonically isometric to the Lipschitz-free Banach space over $(X/A,d_1,[A])$, we construct translation-invariant positive definite kernels by integrating characters against centered Gaussian Radon measures on the dual space $B^\ast$ (Definition~\ref{def:kernel} and Theorem~\ref{thm:kernel-rkhs}). The resulting reproducing kernel Hilbert spaces $H_t$ are well defined without any local compactness assumption, admit a Fourier-type integral representation, and satisfy explicit global Lipschitz bounds along virtual persistence diagrams (Theorem~\ref{thm:lipschitz-main}). Moreover, the same probabilistic construction yields unbiased random Fourier feature approximations, providing a principled route from the abstract kernel representation to scalable finite-dimensional embeddings (Proposition~\ref{prop:rff}).
+
+These results are motivated by the observation that many common data modalities, when modeled in an intrinsic or asymptotic manner, naturally lead to non--uniformly discrete metric spaces. Point-cloud and tabular data are typically treated as finite subsets of an ambient metric space such as Euclidean space; while any fixed finite sample is uniformly discrete, uniform discreteness is not stable under refinement or limiting procedures, and the non-discrete regime captures the relevant high-resolution behavior. Network data exhibit a similar dichotomy: finite graphs with shortest-path distance are uniformly discrete, but weighted, continuous, or limiting models such as metric graphs and families of graphs under refinement naturally produce non--uniformly discrete geometries. Time series data are often modeled as curves or functions in normed or function spaces, where passing beyond fixed finite grids again leads to non--uniformly discrete structure. By contrast, image data are commonly tied to an underlying pixel lattice at fixed resolution and therefore lie in the discrete regime unless a continuum limit is introduced. Viewed through this lens, the classification results explain why kernel constructions based on Haar measure and Pontryagin duality apply most directly to finite-resolution lattice models, and why a Banach-space-based approach is necessary to obtain translation-invariant kernels and Fourier-type representations in the broader metric settings encountered in geometric data analysis.
+
+The framework also has clear limitations. The global Lipschitz bound in Theorem~\ref{thm:lipschitz-main} is controlled by the second moment $\int_{B^\ast}\|\ell\|_{B^\ast}^2\,d\mu_t(\ell)$, which is finite by Lemma~\ref{lem:gaussian-series} but is generally difficult to compute or estimate sharply from geometric information about $(X/A,d_1,[A])$. This quantity depends on the dual geometry of the Banach space $B$ and on the specific Gaussian series used to construct the measure, rather than on a simple finite-dimensional spectral object as in the locally compact case. While the random Fourier feature approximation of Proposition~\ref{prop:rff} enables scalable computation of kernel values and embeddings, it introduces sampling variability and raises additional questions of concentration and sample complexity that must be addressed in concrete applications.
+
+Several directions for further work are natural. One direction is to incorporate symmetries by developing equivariant versions of the kernel construction under group actions on $(X/A,d_1,[A])$ and the induced isometries of $B$, leading to symmetry-aware reproducing kernel Hilbert spaces on $K(X,A)$. A second direction is to enrich the algebraic structure of virtual persistence diagrams by introducing order-theoretic features, such as preorders induced by filtration constraints, and to analyze how these interact with translation-invariant kernels on the Grothendieck group. A third and practically important direction is algorithmic: to design computable bounds and efficient estimators for the Lipschitz constant and its controlling moment $\int_{B^\ast}\|\ell\|_{B^\ast}^2\,d\mu_t(\ell)$ in terms of tractable geometric summaries of the input metric space. Together, these directions aim to bridge the gap between the intrinsic non--local compactness of virtual persistence diagram groups and scalable, symmetry-aware, and provably stable learning methods.
+
+%% If you have bib database file and want bibtex to generate the
+%% bibitems, please use
+%%
+%%  \bibliographystyle{elsarticle-num} 
+%%  \bibliography{<your bibdatabase>}
+
+%% else use the following coding to input the bibitems directly in the
+%% TeX file.
+
+%% Refer following link for more details about bibliography and citations.
+%% https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management
+
+\begin{thebibliography}{00}
+
+%% For numbered reference style
+%% \bibitem{label}
+%% Text of bibliographic item
+
+\bibitem{fanning2025reproducingkernelhilbertspaces}
+Charles Fanning and Mehmet Aktas,
+\textit{Reproducing Kernel Hilbert Spaces for Virtual Persistence Diagrams},
+arXiv:2512.07282, 2025.
+
+\bibitem{bubenik2022virtualpd}
+Peter Bubenik and Alex Elchesen,
+\textit{Virtual persistence diagrams, signed measures, Wasserstein distances, and Banach spaces},
+Journal of Applied and Computational Topology \textbf{6} (2022), 429--474.
+
+\bibitem{vakhania1987probability}
+N.~N. Vakhania, V.~I. Tarieladze, and S.~A. Chobanyan,
+\textit{Probability Distributions on Banach Spaces},
+Mathematics and its Applications, vol.~14,
+D.~Reidel Publishing Company, Dordrecht, 1987.
+
+\bibitem{morris1977locallycompact}
+S.~A. Morris,
+\textit{Locally compact topologies on free abelian groups},
+Proceedings of the American Mathematical Society \textbf{61} (1976), no.~2, 325--328.
+
+\bibitem{weaver2018lipschitz}
+N.~Weaver,
+\textit{Lipschitz Algebras (Second Edition)},
+World Scientific Publishing Company, 2018.
+
+% ----------------------------------- %
+
+\bibitem{892133}
+H.~Edelsbrunner, D.~Letscher, and A.~Zomorodian,
+\textit{Topological persistence and simplification},
+in \textit{Proceedings 41st Annual Symposium on Foundations of Computer Science (FOCS 2000)},
+2000, pp.~454--463,
+doi:10.1109/SFCS.2000.892133.
+
+\bibitem{Zomorodian2005ComputingPH}
+A.~Zomorodian and G.~Carlsson,
+\textit{Computing persistent homology},
+Discrete \& Computational Geometry \textbf{33} (2005), 249--274,
+doi:10.1007/s00454-004-1146-y.
+
+\bibitem{CohenSteiner2007StabilityPD}
+D.~Cohen-Steiner, H.~Edelsbrunner, and J.~Harer,
+\textit{Stability of persistence diagrams},
+Discrete \& Computational Geometry \textbf{37} (2007), 103--120,
+doi:10.1007/s00454-006-1276-5.
+
+\bibitem{Oudot2015PersistenceT}
+S.~Y. Oudot,
+\textit{Persistence Theory: From Quiver Representations to Data Analysis},
+Mathematical Surveys and Monographs, vol.~209,
+American Mathematical Society, Providence, RI, 2015.
+
+\bibitem{chazal2013structurestabilitypersistencemodules}
+F.~Chazal, V.~de Silva, M.~Glisse, and S.~Oudot,
+\textit{The structure and stability of persistence modules},
+arXiv:1207.3674, 2013.
+
+\bibitem{CohenSteiner2009ExtendingPU}
+D.~Cohen-Steiner, H.~Edelsbrunner, and J.~Harer,
+\textit{Extending persistence using Poincar\'e and Lefschetz duality},
+Foundations of Computational Mathematics \textbf{9} (2009), 79--103,
+doi:10.1007/s10208-008-9027-z.
+
+\bibitem{carlsson2008zigzagpersistence}
+G.~Carlsson and V.~de Silva,
+\textit{Zigzag persistence},
+arXiv:0812.0197, 2008.
+
+\bibitem{CohenSteiner2006VinesAV}
+D.~Cohen-Steiner, H.~Edelsbrunner, and D.~Morozov,
+\textit{Vines and vineyards by updating persistence in linear time},
+in \textit{Proceedings of the 22nd Annual Symposium on Computational Geometry (SoCG 2006)},
+2006, pp.~119--126,
+doi:10.1145/1137856.1137877.
+
+\bibitem{Lesnick2015InterleavingMP}
+M.~Lesnick,
+\textit{The theory of the interleaving distance on multidimensional persistence modules},
+Foundations of Computational Mathematics \textbf{15} (2015), 613--650,
+doi:10.1007/s10208-015-9255-y.
+
+\bibitem{Patel_2018}
+A.~Patel,
+\textit{Generalized persistence diagrams},
+Journal of Applied and Computational Topology \textbf{1} (2018), 397--419,
+doi:10.1007/s41468-018-0012-6.
+
+\bibitem{Kim2021GeneralizedPD}
+W.~Kim and F.~M\'emoli,
+\textit{Generalized persistence diagrams for persistence modules over posets},
+Journal of Applied and Computational Topology \textbf{5} (2021), 533--581,
+doi:10.1007/s41468-021-00075-1.
+
+\bibitem{Folland2015CourseAH}
+G.~B. Folland,
+\textit{A Course in Abstract Harmonic Analysis},
+2nd ed., Chapman and Hall/CRC, Boca Raton, FL, 2015,
+doi:10.1201/b19172.
+
+\bibitem{10.5555/2981562.2981710}
+A.~Rahimi and B.~Recht,
+\textit{Random features for large-scale kernel machines},
+in \textit{Proceedings of the 21st International Conference on Neural Information Processing Systems (NIPS 2007)},
+2007, pp.~1177--1184.
+
+\end{thebibliography}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num.tex'.
